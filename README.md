@@ -1,9 +1,9 @@
 # Vistula Task Manager Extended
 
 - **Student ID:** 73795
-- **Deployed application:** https://vistula-team-project-73795.github.io/vistula-task-manager-extended/
-- **Statistics page:** https://vistula-team-project-73795.github.io/vistula-task-manager-extended/statistics.html
-- **info.json:** https://vistula-team-project-73795.github.io/vistula-task-manager-extended/info.json
+- **Deployed application:** https://73795.github.io/vistula-task-manager-extended/
+- **Statistics page:** https://73795.github.io/vistula-task-manager-extended/statistics.html
+- **info.json:** https://73795.github.io/vistula-task-manager-extended/info.json
 
 ## Technologies
 HTML, CSS, JavaScript, GitHub Pages, Supabase (PostgreSQL + REST API). No backend server.
@@ -32,7 +32,7 @@ It's implemented by the foreign key `tasks.category_id -> categories.id`.
 Thanks to it, the REST API can return related data in one request: `tasks?select=*,categories(name)`.
 
 ## Example REST API requests
-Base URL: `https://YOUR_PROJECT_ID.supabase.co/rest/v1` (headers `apikey` and `Authorization: Bearer <anon key>`)
+Base URL: `https://bhgdeelzjwkcwqkodtkc.supabase.co/rest/v1` (headers `apikey` and `Authorization: Bearer <anon key>`)
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -49,5 +49,5 @@ tables (demo policies in `database.sql`). No service role key or database passwo
 
 
 ## Pull Requests
-- Partner's Pull Request in my repository (statistics endpoint):LINK_TO_MERGED_PR_1
-- My Pull Request in my partner's repository: LINK_TO_MERGED_PR_2
+- Partner's Pull Request in my repository (statistics endpoint): https://github.com/73795/vistula-task-manager-extended/pull/1 and https://github.com/73795/vistula-task-manager-extended/pull/3
+- My Pull Request in my partner's repository: https://github.com/alinkamalinka73686/vistula-task-manager-extended/pull/1
