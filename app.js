@@ -61,7 +61,6 @@ function fillCategorySelects() {
   categorySelect.innerHTML = "";
   filterCategory.innerHTML = "";
 
-  categorySelect.appendChild(new Option("No category", ""));
   filterCategory.appendChild(new Option("All categories", ""));
 
   categories.forEach((c) => {
@@ -157,7 +156,6 @@ function render(tasks) {
     toggle.addEventListener("click", () => toggleTask(t));
 
     const changeCat = document.createElement("select");
-    changeCat.appendChild(new Option("No category", ""));
     categories.forEach((c) => changeCat.appendChild(new Option(c.name, c.id)));
     changeCat.value = t.category_id || "";
     changeCat.addEventListener("change", () => changeCategory(t.id, changeCat.value));
