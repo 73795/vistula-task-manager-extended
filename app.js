@@ -6,6 +6,7 @@ let categories = [];
 const form = document.getElementById("task-form");
 const titleInput = document.getElementById("task-title");
 const descInput = document.getElementById("task-description");
+const colorInput = document.getElementById("task-color");
 const categorySelect = document.getElementById("task-category");
 const submitBtn = document.getElementById("task-submit");
 const cancelBtn = document.getElementById("task-cancel");
@@ -130,6 +131,7 @@ function render(tasks) {
     const item = document.createElement("div");
     item.className = "task-item" + (t.completed ? " done" : "");
     item.dataset.id = t.id;
+    item.style.setProperty("--task-color", t.color || "#2f5bea");
 
     const title = document.createElement("div");
     title.className = "task-title";
@@ -181,6 +183,7 @@ function startEdit(t) {
   titleInput.value = t.title;
   descInput.value = t.description || "";
   categorySelect.value = t.category_id || "";
+  colorInput.value = t.color || "#2f5bea";
   submitBtn.textContent = "Save changes";
   cancelBtn.hidden = false;
   titleInput.focus();
@@ -200,6 +203,7 @@ form.addEventListener("submit", async (e) => {
   const title = titleInput.value.trim();
   const description = descInput.value.trim();
   const category_id = categorySelect.value ? Number(categorySelect.value) : null;
+  const color = colorInput.value;
   if (!title) {
     setStatus("Title is required.", "error");
     return;
@@ -210,7 +214,7 @@ form.addEventListener("submit", async (e) => {
       await api("tasks", {
         method: "POST",
         headers: { Prefer: "return=minimal" },
-        body: JSON.stringify({ title, description, completed: false, category_id }),
+        body: JSON.stringify({ title, description, completed: false, category_id, color }),
       });
       setStatus("Task added.", "ok");
     } else {
@@ -218,7 +222,7 @@ form.addEventListener("submit", async (e) => {
       await api("tasks?id=eq." + editingId, {
         method: "PATCH",
         headers: { Prefer: "return=minimal" },
-        body: JSON.stringify({ title, description, category_id }),
+        body: JSON.stringify({ title, description, category_id, color }),
       });
       setStatus("Task updated.", "ok");
     }

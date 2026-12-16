@@ -26,7 +26,7 @@
     #status-message { min-height:1.5em; margin:8px 0 16px; font-size:.95rem; }
     #status-message.error { color:var(--danger); }
     #status-message.ok { color:var(--ok); }
-    .task-item { display:flex; flex-direction:column; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+    .task-item { border-left:6px solid var(--task-color, var(--line)); display:flex; flex-direction:column; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
     .task-item.done .task-title { text-decoration:line-through; color:var(--muted); }
     .task-title { font-weight:600; }
     .task-description { color:var(--muted); }
@@ -49,6 +49,7 @@
       <input type="text" id="task-title" placeholder="Task title" required>
       <input type="text" id="task-description" placeholder="Description (optional)">
       <select id="task-category"></select>
+      <label>Color <input type="color" id="task-color" value="#2f5bea"></label>
       <div class="form-actions">
         <button type="submit" id="task-submit" class="primary">Add task</button>
         <button type="button" id="task-cancel" hidden>Cancel edit</button>
